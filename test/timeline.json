@@ -1,0 +1,31 @@
+{
+  "output": "output.mp4",
+  "size": "1080x1920",
+  "fps": 30,
+  "tracks": [
+    {
+      "type": "video",
+      "clips": [
+        { "src": "red.jpg", "duration": 2, "effect": "ken-burns", "fit": "cover" },
+        { "transition": "flash", "duration": 0.1 },
+        { "src": "blue.jpg", "duration": 2, "effect": "zoom-in", "fit": "blur-pad" },
+        { "transition": "cut" },
+        { "src": "test_video.mp4", "trim": [0, 3], "mute": true, "fit": "cover" }
+      ]
+    },
+    {
+      "type": "audio",
+      "clips": [
+        { "src": "test_audio.m4a", "volume": 0.8, "fadeIn": 0.5, "fadeOut": 1, "loop": false }
+      ]
+    },
+    {
+      "type": "text",
+      "clips": [
+        { "text": "vidai test", "at": 0, "duration": 2, "style": "title" },
+        { "text": "blur-pad effect", "at": 2.1, "duration": 2, "style": "subtitle" },
+        { "text": "@vidai", "at": 0, "duration": -1, "style": "watermark" }
+      ]
+    }
+  ]
+}
