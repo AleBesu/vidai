@@ -20,7 +20,7 @@ export function getImageEffectFilter(
     case 'ken-burns':
       // Slow zoom-in from center
       return (
-        `zoompan=z='min(zoom+0.0005,1.08)':` +
+        `scale=7680:-1,zoompan=z='1+0.08*on/max(1,${totalFrames}-1)':` +
         `d=${totalFrames}:` +
         `x='iw/2-(iw/zoom/2)':` +
         `y='ih/2-(ih/zoom/2)':` +
@@ -30,7 +30,7 @@ export function getImageEffectFilter(
     case 'zoom-in':
       // More aggressive zoom-in
       return (
-        `zoompan=z='min(zoom+0.002,1.3)':` +
+        `scale=7680:-1,zoompan=z='1+0.3*on/max(1,${totalFrames}-1)':` +
         `d=${totalFrames}:` +
         `x='iw/2-(iw/zoom/2)':` +
         `y='ih/2-(ih/zoom/2)':` +
@@ -40,7 +40,7 @@ export function getImageEffectFilter(
     case 'zoom-out':
       // Start zoomed-in, zoom out
       return (
-        `zoompan=z='max(zoom-0.002,1.0)':` +
+        `scale=7680:-1,zoompan=z='1.3-0.3*on/max(1,${totalFrames}-1)':` +
         `d=${totalFrames}:` +
         `x='iw/2-(iw/zoom/2)':` +
         `y='ih/2-(ih/zoom/2)':` +
@@ -51,7 +51,7 @@ export function getImageEffectFilter(
     case 'pan-left':
       // Pan left across image (image should be wider than target)
       return (
-        `zoompan=z='1':` +
+        `scale=7680:-1,zoompan=z='1':` +
         `d=${totalFrames}:` +
         `x='iw*on/${totalFrames}':` +
         `y='0':` +
@@ -61,7 +61,7 @@ export function getImageEffectFilter(
     case 'pan-right':
       // Pan right across image
       return (
-        `zoompan=z='1':` +
+        `scale=7680:-1,zoompan=z='1':` +
         `d=${totalFrames}:` +
         `x='iw-iw*on/${totalFrames}':` +
         `y='0':` +
